@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Syllabus for Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --primary: #FF6B35;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --purple: #A78BFA;
+    --green: #6BCB77;
+    --pink: #FF6B9D;
+    --dark: #1A1A2E;
+    --card-radius: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Dotted background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, #e0d0c0 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .hero {
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    border: 2.5px solid var(--dark);
+    margin-bottom: 18px;
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--primary); }
+
+  .hero p {
+    font-size: 17px;
+    color: #555;
+    font-weight: 600;
+    max-width: 520px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .stat-pill {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .stat-pill .icon { font-size: 18px; }
+
+  /* Floating emojis */
+  .floaty {
+    position: absolute;
+    font-size: 36px;
+    animation: floatBob 3s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  .floaty:nth-child(1) { top: 10px; left: 5%; animation-delay: 0s; }
+  .floaty:nth-child(2) { top: 20px; right: 7%; animation-delay: 0.8s; }
+  .floaty:nth-child(3) { bottom: 5px; left: 15%; animation-delay: 1.4s; }
+  .floaty:nth-child(4) { bottom: 0px; right: 14%; animation-delay: 0.4s; }
+
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  /* Phase header */
+  .phase-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0 20px;
+  }
+
+  .phase-badge {
+    font-family: 'Fredoka One', cursive;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    border: 2.5px solid var(--dark);
+    box-shadow: 2px 2px 0 var(--dark);
+    white-space: nowrap;
+  }
+
+  .phase-line {
+    flex: 1;
+    height: 2.5px;
+    background: var(--dark);
+    opacity: 0.15;
+    border-radius: 2px;
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: var(--card-radius);
+    padding: 24px 22px 22px;
+    box-shadow: 5px 5px 0 var(--dark);
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--dark);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .card-emoji {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 2.5px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .card-meta { flex: 1; }
+
+  .card-week {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 3px;
+  }
+
+  .card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--dark);
+  }
+
+  .topics {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .topics li {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #444;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .topics li::before {
+    content: '→';
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-footer {
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 2px dashed rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #888;
+  }
+
+  .card-footer .fun-tag {
+    background: var(--accent);
+    color: var(--dark);
+    border-radius: 100px;
+    padding: 2px 10px;
+    border: 1.5px solid var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* Milestone banner */
+  .milestone {
+    margin: 32px 0;
+    padding: 22px 28px;
+    border: 2.5px solid var(--dark);
+    border-radius: var(--card-radius);
+    box-shadow: 5px 5px 0 var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .milestone-icon {
+    font-size: 44px;
+    flex-shrink: 0;
+  }
+
+  .milestone h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .milestone p {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* Colors per phase */
+  .phase-1 .card-emoji, .phase-1 .phase-badge { background: #DCFCE7; }
+  .phase-2 .card-emoji, .phase-2 .phase-badge { background: #DBEAFE; }
+  .phase-3 .card-emoji, .phase-3 .phase-badge { background: #FEF3C7; }
+  .phase-4 .card-emoji, .phase-4 .phase-badge { background: #FCE7F3; }
+  .phase-5 .card-emoji, .phase-5 .phase-badge { background: #EDE9FE; }
+
+  .milestone.green  { background: #DCFCE7; }
+  .milestone.blue   { background: #DBEAFE; }
+  .milestone.yellow { background: #FEF3C7; }
+  .milestone.pink   { background: #FCE7F3; }
+  .milestone.purple { background: #EDE9FE; }
+
+  /* Resources section */
+  .resources {
+    margin-top: 48px;
+    background: var(--dark);
+    color: white;
+    border-radius: var(--card-radius);
+    padding: 32px 28px;
+    border: 2.5px solid var(--dark);
+    box-shadow: 6px 6px 0 var(--primary);
+  }
+
+  .resources h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+
+  .resources p {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 22px;
+  }
+
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .res-item {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .res-item span { font-size: 22px; }
+
+  /* Tips */
+  .tips {
+    margin-top: 28px;
+    padding: 24px 26px;
+    background: white;
+    border: 2.5px solid var(--dark);
+    border-radius: var(--card-radius);
+    box-shadow: 5px 5px 0 var(--dark);
+  }
+
+  .tips h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .tip {
+    background: var(--bg);
+    border: 2px solid var(--dark);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .tip strong {
+    display: block;
+    font-family: 'Fredoka One', cursive;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 38px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* Print */
+  @media print {
+    body::before { display: none; }
+    .card:hover { transform: none; box-shadow: 5px 5px 0 var(--dark); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="floaty">💻</span>
+    <span class="floaty">🚀</span>
+    <span class="floaty">🎮</span>
+    <span class="floaty">⭐</span>
+    <div class="hero-badge">Age 7+ · Complete Learning Path</div>
+    <h1>Computer <span>Learning</span><br>for Little Coders</h1>
+    <p>From turning on a computer to building real games — a fun, step-by-step journey for 7-year-olds!</p>
+    <div class="hero-stats">
+      <div class="stat-pill"><span class="icon">📅</span> 5 Phases</div>
+      <div class="stat-pill"><span class="icon">📚</span> 20 Modules</div>
+      <div class="stat-pill"><span class="icon">⏱️</span> ~12 Months</div>
+      <div class="stat-pill"><span class="icon">🎯</span> Basics to Coding</div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 1 ============ -->
+  <div class="phase-1">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 1 · Weeks 1–6 · Hello Computer!</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🖥️</div>
+          <div class="card-meta">
+            <div class="card-week">Week 1–2</div>
+            <h3>Meet the Computer</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Parts of a computer: monitor, CPU, keyboard, mouse</li>
+          <li>How to turn on & shut down safely</li>
+          <li>Desktop, icons & the taskbar</li>
+          <li>Opening and closing apps</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Hands-on</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">⌨️</div>
+          <div class="card-meta">
+            <div class="card-week">Week 2–3</div>
+            <h3>Keyboard & Mouse Magic</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Home row keys & finger placement</li>
+          <li>Typing your name and simple words</li>
+          <li>Click, double-click, right-click</li>
+          <li>Drag and drop activities</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Typing Games</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🎨</div>
+          <div class="card-meta">
+            <div class="card-week">Week 4–6</div>
+            <h3>Digital Drawing & Paint</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Using MS Paint or Google Canvas</li>
+          <li>Drawing shapes, lines, and colors</li>
+          <li>Eraser, fill tool, and undo</li>
+          <li>Saving and printing your artwork</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Creative</span></div>
+      </div>
+    </div>
+
+    <div class="milestone green">
+      <div class="milestone-icon">🏆</div>
+      <div>
+        <h3>Phase 1 Milestone</h3>
+        <p>Child can turn on a computer, use the mouse & keyboard confidently, draw a picture in Paint, save it and show it to the family!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 2 ============ -->
+  <div class="phase-2">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 2 · Weeks 7–14 · Explore the Digital World</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">📁</div>
+          <div class="card-meta">
+            <div class="card-week">Week 7–8</div>
+            <h3>Files & Folders</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What are files and folders?</li>
+          <li>Creating, renaming, and deleting folders</li>
+          <li>Copying and moving files</li>
+          <li>Organizing school work in folders</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Organization</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">✍️</div>
+          <div class="card-meta">
+            <div class="card-week">Week 9–10</div>
+            <h3>Word Processing Fun</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Typing a short story or poem</li>
+          <li>Bold, italic, underline, font size</li>
+          <li>Copy, cut and paste text</li>
+          <li>Inserting simple images into documents</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Writing</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🌐</div>
+          <div class="card-meta">
+            <div class="card-week">Week 11–12</div>
+            <h3>Internet Basics</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What is the internet? How does it work?</li>
+          <li>Using a web browser (Chrome / Firefox)</li>
+          <li>Kid-safe searching (Google Kids)</li>
+          <li>Online safety rules: what to share & not share</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Safety First</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">📧</div>
+          <div class="card-meta">
+            <div class="card-week">Week 13–14</div>
+            <h3>Email & Communication</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What is email and why we use it</li>
+          <li>Parts of an email: To, Subject, Body</li>
+          <li>Sending a simple email to a parent</li>
+          <li>Attaching a file or picture</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Communication</span></div>
+      </div>
+    </div>
+
+    <div class="milestone blue">
+      <div class="milestone-icon">🌟</div>
+      <div>
+        <h3>Phase 2 Milestone</h3>
+        <p>Child can independently browse the internet safely, type a story in Word, manage files in folders, and send an email with an attachment!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 3 ============ -->
+  <div class="phase-3">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 3 · Weeks 15–22 · Thinking Like a Computer</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🧩</div>
+          <div class="card-meta">
+            <div class="card-week">Week 15–16</div>
+            <h3>Computational Thinking</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What is an algorithm? (Steps to do things)</li>
+          <li>Sequences: doing things in order</li>
+          <li>Decomposition: breaking big tasks into small steps</li>
+          <li>Patterns: finding things that repeat</li>
+        </ul>
+        <div class="card-footer">🕐 2 hrs/week <span class="fun-tag">Logic</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🐱</div>
+          <div class="card-meta">
+            <div class="card-week">Week 17–19</div>
+            <h3>Intro to Scratch Jr.</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What is Scratch Jr.? Sprites and backgrounds</li>
+          <li>Making a character move and talk</li>
+          <li>Using sequences of blocks</li>
+          <li>Building a simple animated story</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">First Code!</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🎭</div>
+          <div class="card-meta">
+            <div class="card-week">Week 20–22</div>
+            <h3>Scratch Jr. Projects</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Loops: making things repeat</li>
+          <li>Events: starting actions on tap/click</li>
+          <li>Build a short animated cartoon</li>
+          <li>Build a simple interactive scene</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Project</span></div>
+      </div>
+    </div>
+
+    <div class="milestone yellow">
+      <div class="milestone-icon">🎉</div>
+      <div>
+        <h3>Phase 3 Milestone</h3>
+        <p>Child creates a complete animated story in Scratch Jr. with at least 3 sprites, sounds, and a loop. They understand what an algorithm is!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 4 ============ -->
+  <div class="phase-4">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 4 · Weeks 23–34 · Real Coding Begins!</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">😺</div>
+          <div class="card-meta">
+            <div class="card-week">Week 23–26</div>
+            <h3>Scratch (Full Version)</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Scratch interface: stage, sprites, blocks</li>
+          <li>Motion, Looks, Sound blocks</li>
+          <li>Variables: storing information</li>
+          <li>Conditionals: if this → do that</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Block Coding</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🎮</div>
+          <div class="card-meta">
+            <div class="card-week">Week 27–30</div>
+            <h3>Build Your First Game!</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Loops: repeat and forever blocks</li>
+          <li>Score counter with variables</li>
+          <li>Collision detection basics</li>
+          <li>Build a complete Catch or Chase game</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Game Dev</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🤖</div>
+          <div class="card-meta">
+            <div class="card-week">Week 31–34</div>
+            <h3>Advanced Scratch</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Broadcasting messages between sprites</li>
+          <li>Cloning sprites</li>
+          <li>Custom blocks (functions)</li>
+          <li>Build a platformer or quiz game</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Advanced</span></div>
+      </div>
+    </div>
+
+    <div class="milestone pink">
+      <div class="milestone-icon">🕹️</div>
+      <div>
+        <h3>Phase 4 Milestone</h3>
+        <p>Child builds and shares a complete game in Scratch with a score, lives, levels, and win/lose condition. Ready for text-based coding!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PHASE 5 ============ -->
+  <div class="phase-5">
+    <div class="phase-label">
+      <div class="phase-badge">Phase 5 · Weeks 35–48 · Text Coding & Beyond</div>
+      <div class="phase-line"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🐍</div>
+          <div class="card-meta">
+            <div class="card-week">Week 35–38</div>
+            <h3>Python Turtle (Intro)</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>What is Python? Why text coding?</li>
+          <li>Drawing shapes with Turtle (forward, right, left)</li>
+          <li>Colors, fill and pen size</li>
+          <li>Loops to draw patterns and spirals</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Real Code</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">📝</div>
+          <div class="card-meta">
+            <div class="card-week">Week 39–42</div>
+            <h3>Python Basics</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>print(), input() — talking to the computer</li>
+          <li>Variables: storing names and numbers</li>
+          <li>Simple math operations</li>
+          <li>if / else — making decisions</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Logic</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🔁</div>
+          <div class="card-meta">
+            <div class="card-week">Week 43–45</div>
+            <h3>Loops & Lists</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>for loops and while loops</li>
+          <li>Lists: storing multiple items</li>
+          <li>Looping through a list</li>
+          <li>Build a number guessing game</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Python</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-emoji">🏗️</div>
+          <div class="card-meta">
+            <div class="card-week">Week 46–48</div>
+            <h3>Final Project + Next Steps</h3>
+          </div>
+        </div>
+        <ul class="topics">
+          <li>Functions: reusable blocks of code</li>
+          <li>Build a text-based adventure game</li>
+          <li>Intro to HTML: making a simple webpage</li>
+          <li>What to learn next: web design, AI, robotics</li>
+        </ul>
+        <div class="card-footer">🕐 3 hrs/week <span class="fun-tag">Graduation!</span></div>
+      </div>
+    </div>
+
+    <div class="milestone purple">
+      <div class="milestone-icon">🎓</div>
+      <div>
+        <h3>Phase 5 Milestone — GRADUATION! 🎉</h3>
+        <p>Child writes real Python code, builds a text game, and creates a simple webpage. They are officially a junior programmer with a full portfolio!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="resources">
+    <h2>🛠️ Recommended Tools & Platforms</h2>
+    <p>Free, safe, and perfect for young learners</p>
+    <div class="res-grid">
+      <div class="res-item"><span>🐱</span> scratch.mit.edu</div>
+      <div class="res-item"><span>📱</span> ScratchJr (iPad app)</div>
+      <div class="res-item"><span>🐢</span> trinket.io (Python)</div>
+      <div class="res-item"><span>⌨️</span> typing.com (Typing)</div>
+      <div class="res-item"><span>🎮</span> code.org (Hour of Code)</div>
+      <div class="res-item"><span>🌐</span> codeclub.org</div>
+      <div class="res-item"><span>🧩</span> blockly.games</div>
+      <div class="res-item"><span>🤖</span> tynker.com</div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <h2>💡 Tips for Parents & Teachers</h2>
+    <div class="tips-grid">
+      <div class="tip"><strong>⏱️ Keep Sessions Short</strong>30–45 minutes per session works best for 7-year-olds. Frequent short sessions beat long marathons.</div>
+      <div class="tip"><strong>🎯 Follow the Fun</strong>If they love games, make games. If they love art, use drawing projects. Passion drives learning faster than curriculum.</div>
+      <div class="tip"><strong>🐛 Bugs Are Good!</strong>Normalize errors. Say "Let's debug it!" instead of "You made a mistake." Debugging builds problem-solving skills.</div>
+      <div class="tip"><strong>👏 Show & Share</strong>Let them present their projects to family. Pride and audience motivate kids enormously!</div>
+      <div class="tip"><strong>🛡️ Safety Always</strong>Discuss internet safety regularly — what to share, what NOT to share, and always tell a trusted adult if something feels wrong online.</div>
+      <div class="tip"><strong>📵 Balance Screen Time</strong>Pair computer learning with offline activities like drawing algorithms on paper or using robots/toys that teach coding logic.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
